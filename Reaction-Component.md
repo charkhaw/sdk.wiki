@@ -23,8 +23,8 @@ takes an item or array of items and render the corresponding reaction block base
 ```javascript
 items = [{
 	id: "Item ID"
-	isLiked : false,
-	likesCount: 0
+	userReacted : false,
+	reactionsCount: 0
 }]
 ```
 
