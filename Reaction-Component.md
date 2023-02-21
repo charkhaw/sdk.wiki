@@ -1,4 +1,4 @@
-We are going to create a reaction component that will render the reaction HTML into each div that have the following attribute: `data-reaction-id`
+We are going to create a reaction component that will render the reaction block into each HTML element that have the following attribute: `data-reaction-id`
 
 ## Init
 
