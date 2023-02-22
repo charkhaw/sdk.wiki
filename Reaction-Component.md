@@ -100,7 +100,7 @@ function getMultiplePostsUserReactions(ids) {
 `Reactions.removeReaction(itemId, reactionId)`
 
 
-## Init
+## UI Init
 `buildfire.components.widget.reactions.init(options)`
 
 This method takes an `options` object and init the component based on it.
@@ -113,6 +113,7 @@ This method takes an `options` object and init the component based on it.
 ```javascript 
 // reactions: Required | All properties required | icon: Google font Material icon name
 ```
+That's all what is needed to integrate the reaction component. Any other related logic and UI manipulation will be handled by the component itself.
 
 ![image](https://user-images.githubusercontent.com/85346951/220502842-6124f217-e0bb-495a-a1d9-84e0887bb328.png)
 ![image](https://user-images.githubusercontent.com/85346951/220502992-a0f120bc-29e2-4789-8a37-c700fa102455.png)
