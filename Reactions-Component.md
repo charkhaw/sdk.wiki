@@ -112,7 +112,7 @@ let postReactions = new buildfire.components.widget.reactions({
 ### Guidlines
 
 #### 1. Use of a Debouncer
-- debounce the call of reactions (50ms) and concat them to feed 
+- debounce the call of reactions (50ms) and concat the itemIds into an array that feed  `ReactionsSummaries.get()` and `Reactions.getByUserId()`
 
 ## Events 
 `onReaction(event)`
