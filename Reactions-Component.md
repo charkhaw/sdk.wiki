@@ -27,6 +27,10 @@ class ReactionsSummary {
 
 ```javascript
 class ReactionsSummaries {
+         get([itemIds]){
+
+        },
+
          // reactionKey: like, heart, ...
 	incrementCount({reactionSummaryId, reactionKey}){
 		filter: {
@@ -71,86 +75,46 @@ Class Reaction {
 ### DataAccess Reactions
 ```javascript
 class Reactions {
-  add(reaction){}
+  add(reaction){
+   ... 
+   // add analytics (reaction title)
+  }
   remove(reactionId){}
   get({itemId, reactionKey, pageIndex, pageSize}){} // fetch who reacted for specific item
-  getByUserId(userId, itemId)
+  getByUserId(userId, [itemIds]) // array of item ids
 }
 ```
-
-## Controller
-### Guidlines
-
-#### 1. Use of a Debouncer over the Mutation Observer
-
-We will catch all the mutations that happens during a very small interval of time.
-50 ms will be fair enough to collect all mutations and concatenate their `data-reaction-id` in an Array 
+### ReactionsKeys
 ```javascript
-// create a new MutationObserver instance
-  const observer = new MutationObserver(debounce(() => {
-        ...
-        // check if the node has the data-reaction-id attribute
-        if (node instanceof Element && node.hasAttribute("data-reaction-id")) {
-          // add the value of the data-reaction-id attribute to the ids array
-          newItems.push(node.getAttribute("data-reaction-id"));
-        }
-       ...
-   }, 50)
-  )
-```
-#### 4. Use aggregation to get the complete reactions info for the N items
-```javascript
-function getMultiplePostsReactions(ids) {
-  buildfire.publicData.aggregate({
-      pipelineStages: [
-        { /*stage1: filter based an array of post Ids and userId*/},
-        { /*stage2: group the result post ID and reaction ID*/},
-        { /*stage3: group by the post ID and constructs an array of unique reaction ID values for each post ID*/}
-     ]
+class ReactionsKeys{
+  get Keys(){
+    return [{key: "like, color:"#FF0000", url:"thumbs_up"},...]
+  }
 }
 ```
-#### 5. Use aggregation to get the user reactions info for the N items
-```javascript
-function getMultiplePostsUserReactions(ids) {
-  buildfire.publicData.aggregate({
-      pipelineStages: [
-        { /*stage1: filter based an array of post Ids*/},
-        { /*stage2: group the result post ID and reaction ID and count the number of reactions for each combination*/},
-        { /*stage3: group by post ID*/}
-     ]
-}
-```
-
-### 6. Controller Class
-`Reactions.get(arrayOfItemsIds)`
-
-`Reactions.getUserReactions(arrayOfItemsIds)`
-
-`Reactions.addReaction(itemId, reactionId)`
-
-`Reactions.removeReaction(itemId, reactionId)`
 
 
 ## UI Init
-`buildfire.components.widget.reactions.init(options)`
 
-This method takes an `options` object and init the component based on it.
-
-`options`
-
-- `showReactionCount`: false, // default false
-- `allowMultiplereactions`: false, // default false (allow user to make multiple reaction for the same item)
-- `reactions`: `[{tag:"like", icon:"thumb_up", fillColor: "#000000"}]`, 
-```javascript 
-// reactions: Required | All properties required | icon: Google font Material icon name
+```javascript
+let postReactions = new buildfire.components.widget.reactions({
+ itemId, 
+ selector, // make sure that selector is valid
+ reactions = [{key:"like", title: "Like", color: "#000000"}],
+ showCount: false, // default false
+ onReaction = (event) => {
+  event.reactionKey, ...
+ }
+}
 ```
-That's all what is needed to integrate the reaction component. Any other related logic and UI manipulation will be handled by the component itself.
 
-![image](https://user-images.githubusercontent.com/85346951/220502842-6124f217-e0bb-495a-a1d9-84e0887bb328.png)
-![image](https://user-images.githubusercontent.com/85346951/220502992-a0f120bc-29e2-4789-8a37-c700fa102455.png)
+### Guidlines
+
+#### 1. Use of a Debouncer
+- debounce the call of reactions (50ms) and concat them to feed 
 
 ## Events 
-`onReactionClick(event)`
+`onReaction(event)`
 
 ## Analytics
 We will track each reaction click action
