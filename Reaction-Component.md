@@ -9,7 +9,7 @@ The component will take care of fetching all the reactions info based on the dat
 `buildfire.components.widget.reactions`
 
 ### Data Model
-- Data will be saved in `appData`
+- Data will be saved in `publicData`
 - Reserved tag : `$$reactions`
 - Model: `Reaction`
 
@@ -70,7 +70,7 @@ We will catch all the mutations that happens during a very small interval of tim
 #### 4. Use aggregation to get the complete reactions info for the N items
 ```javascript
 function getMultiplePostsReactions(ids) {
-  buildfire.appData.aggregate({
+  buildfire.publicData.aggregate({
       pipelineStages: [
         { /*stage1: filter based an array of post Ids and userId*/},
         { /*stage2: group the result post ID and reaction ID*/},
@@ -82,7 +82,7 @@ function getMultiplePostsReactions(ids) {
 #### 5. Use aggregation to get the user reactions info for the N items
 ```javascript
 function getMultiplePostsReactions(ids) {
-  buildfire.appData.aggregate({
+  buildfire.publicData.aggregate({
       pipelineStages: [
         { /*stage1: filter based an array of post Ids*/},
         { /*stage2: group the result post ID and reaction ID and count the number of reactions for each combination*/},
@@ -102,9 +102,6 @@ function getMultiplePostsReactions(ids) {
 
 
 ## Init
-![image](https://user-images.githubusercontent.com/85346951/220502842-6124f217-e0bb-495a-a1d9-84e0887bb328.png)
-![image](https://user-images.githubusercontent.com/85346951/220502992-a0f120bc-29e2-4789-8a37-c700fa102455.png)
-
 `buildfire.components.widget.reactions.init(options)`
 
 This method takes an `options` object and init the component based on it.
@@ -112,32 +109,10 @@ This method takes an `options` object and init the component based on it.
 `options`
 
 - `showReactionCount`: false,
-- `reactionIconLibrary`: "glyphicon",
-- `reactionIcon`: "glyphicon-flash", 
-- `allowRepost`: false,
-- `showRepostCount`: false,
-- `allowShare`: false,
-- `allowComments`: false
+- `reactions`: `[{tag:"like", icon:"thumb_up", fillColor: "#000000"}]`, // Required | All properties required | icon: Google font Material icon name
 
-## Append
-`buildfire.components.widget.reactions.append(items)`
-takes an item or array of items and render the corresponding reaction block based on each item `id`
-
-```javascript
-items = [{
-	id: "Item ID"
-	userReacted : false,
-	reactionsCount: 0
-}]
-```
-
-## Update
-`buildfire.components.widget.reactions.update(item)`
-
-update an existing reaction block (reaction count, reacted or not ..)
+![image](https://user-images.githubusercontent.com/85346951/220502842-6124f217-e0bb-495a-a1d9-84e0887bb328.png)
+![image](https://user-images.githubusercontent.com/85346951/220502992-a0f120bc-29e2-4789-8a37-c700fa102455.png)
 
 ## Events 
 `onReactionClick(event)`
-`onRepostClick(event)`
-`onShareClick(event)`
-`onCommentClick(event)`
