@@ -78,10 +78,9 @@ function getMultiplePostsReactions(ids) {
      ]
 }
 ```
-
 #### 5. Use aggregation to get the user reactions info for the N items
 ```javascript
-function getMultiplePostsReactions(ids) {
+function getMultiplePostsUserReactions(ids) {
   buildfire.publicData.aggregate({
       pipelineStages: [
         { /*stage1: filter based an array of post Ids*/},
@@ -108,8 +107,12 @@ This method takes an `options` object and init the component based on it.
 
 `options`
 
-- `showReactionCount`: false,
-- `reactions`: `[{tag:"like", icon:"thumb_up", fillColor: "#000000"}]`, // Required | All properties required | icon: Google font Material icon name
+- `showReactionCount`: false, // default false
+- 'allowMultiplereactions`: false, // default false (allow user to make multiple reaction for the same item)
+- `reactions`: `[{tag:"like", icon:"thumb_up", fillColor: "#000000"}]`, 
+```javascript 
+// reactions: Required | All properties required | icon: Google font Material icon name
+```
 
 ![image](https://user-images.githubusercontent.com/85346951/220502842-6124f217-e0bb-495a-a1d9-84e0887bb328.png)
 ![image](https://user-images.githubusercontent.com/85346951/220502992-a0f120bc-29e2-4789-8a37-c700fa102455.png)
