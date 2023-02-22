@@ -108,7 +108,7 @@ This method takes an `options` object and init the component based on it.
 `options`
 
 - `showReactionCount`: false, // default false
-- 'allowMultiplereactions`: false, // default false (allow user to make multiple reaction for the same item)
+- `allowMultiplereactions`: false, // default false (allow user to make multiple reaction for the same item)
 - `reactions`: `[{tag:"like", icon:"thumb_up", fillColor: "#000000"}]`, 
 ```javascript 
 // reactions: Required | All properties required | icon: Google font Material icon name
