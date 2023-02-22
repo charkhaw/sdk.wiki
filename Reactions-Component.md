@@ -102,6 +102,7 @@ let postReactions = new buildfire.components.widget.reactions({
  selector, // make sure that selector is valid
  reactions = [{key:"like", title: "Like", color: "#000000"}],
  showCount: false, // default false
+ showUsersReactions: false, // show who reacted for each reaction
  onReaction = (event) => {
   event.reactionKey, ...
  }
