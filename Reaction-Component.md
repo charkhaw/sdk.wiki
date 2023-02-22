@@ -116,3 +116,6 @@ This method takes an `options` object and init the component based on it.
 
 ## Events 
 `onReactionClick(event)`
+
+## Analytics
+We will track each reaction click action
