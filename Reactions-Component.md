@@ -1,56 +1,87 @@
 # Overview
-We are going to create a reactions component that will render the reactions block into each HTML element that have the following attribute: `data-reaction-id`. 
+We are going to create a reactions component that will render the reactions block into each HTML element.
 
-The component will take care of fetching all the reactions info based on the data-reaction-id, also to add remove reactions.
-`data-reaction-id` must be the **unique ID** of the item that we are assigning the reactions to (post, article, review, ...)
+The component will take care of fetching all the reactions info, also to add remove reactions.
 ## Implementation
 
 ### NameSpace
 `buildfire.components.widget.reactions`
 
-### Data Model
-- Data will be saved in `publicData`
+### Data Model ReactionsSummary
+- Data will be saved in `publicData` or `appData`
+- Reserved tag : `$$reactionsSummary`
+- Model: `ReactionsSummary`
+
+```javascript
+class ReactionsSummary {
+ id,
+ itemId,
+ reactions : [{key,count}]
+ _buildfire.index: {
+	string1: itemId,
+	array1 : [{string1: key}] // key = like, heart, ...
+  }
+}
+```
+### DataAccess ReactionsSummaries
+
+```javascript
+class ReactionsSummaries {
+         // reactionKey: like, heart, ...
+	incrementCount({reactionSummaryId, reactionKey}){
+		filter: {
+			id: reactionSummaryId,
+			"reactions.key": reactionKey
+		},
+		$inc : {"reactions.count" : 1} ...
+            }
+	}
+
+
+	decrementCount({reactionSummaryId, reactionKey}){
+		filter: {
+			id: reactionSummaryId,
+			"reactions.key": reactionKey
+		},
+		$inc : {"reactions.count" : -1} ...	
+	}
+
+}
+
+```
+### Data Model Reaction
+- Data will be saved in `publicData` or `appData`
 - Reserved tag : `$$reactions`
 - Model: `Reaction`
 
 ```javascript
-class Reaction {
-    constructor(record = {}) {
-        ...
-        this.itemId = record.data.itemId || undefined; // post id
-        this.reactionId = record.data.reactionId|| undefined; // reaction type: "like", "love", "dislike", "celebrate" ...
-        this.createdBy = record.data.createdBy || undefined; // user id
-        this.isActive = record.data.isActive || undefined;
-        this.lastUpdatedOn = record.data.lastUpdatedOn || undefined;
-        this.lastUpdatedBy = record.data.lastUpdatedBy || undefined;
-        this._buildfire: {
-	   index: {
-                number1: this.isActive,
-		date1: this.createdOn,
-		string1: this.createdBy,
-			array1: [ 
-				{
-					string1: `itemId_${this.itemId}`,
-				},
-				{
-					string1: `reactionId_${this.reactionId }`
-				}
-			]
-		},
-           },
-       }
+Class Reaction {
+ id,
+ itemId,
+ userId,
+ reactions : [{key}] // object (key)
+ _buildfire.index: {
+	string1: itemId+"-"+userId,
+	array1 : [{string1: itemId+"-"+key}]
+ }
+}
+```
+
+
+### DataAccess Reactions
+```javascript
+class Reactions {
+  add(reaction){}
+  remove(reactionId){}
+  get({itemId, reactionKey, pageIndex, pageSize}){} // fetch who reacted for specific item
+  getByUserId(userId, itemId)
 }
 ```
 
 ## Controller
 ### Guidlines
-#### 1. Getting the reactions for a group of items
-In order to limit he number of DB hits, we are going to group the fetch of the reactions info. Typical scenario will be a plugin lazy loading `N` new items, we detect the newly added items to the DOM and then hit the DB only once.
 
-#### 2. use of Mutation Observer 
-To detect new DOM Elements that have `data-reaction-id`
-
-#### 3. Use of a Debouncer over the Mutation Observer
+#### 1. Use of a Debouncer over the Mutation Observer
 
 We will catch all the mutations that happens during a very small interval of time.
 50 ms will be fair enough to collect all mutations and concatenate their `data-reaction-id` in an Array 
