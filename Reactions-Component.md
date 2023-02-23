@@ -90,7 +90,7 @@ class Reactions {
 ```javascript
 class ReactionsTypes{
   get types(){
-    return [{type: "like, color:"#FF0000", url:"thumbs_up"},...]
+    return [{type: "like, title: "like", color:"#FF0000", url:"thumbs_up"},...]
   }
 }
 ```
@@ -102,14 +102,26 @@ class ReactionsTypes{
 let postReactions = new buildfire.components.reactions({
  itemId, 
  selector, // make sure that selector is valid
- reactions = [{type:"like", title: "Like", color: "#000000"}], // type should be incase sensitive, always convert the provided type to lowercase
+ types:[{type:"like", title: "Like", color: "#000000"}], // type should be incase sensitive, always convert the provided type to lowercase
  showCount: false, // default false
  showUsersReactions: false, // show who reacted for each reaction
- onReaction = (event) => {
+ onReaction :  (event) => {
   event.reactionType, ...
  }
 }
 ```
+
+```javascript
+<div bf-reactions="{itemId,types, showCount, showUsersReactions}"></div>
+
+or
+
+<div bf-reactions-itemid="item-id" bf-reactions-types="[{type:"like", title: "Like", color: "#000000"}]" bf-reactions-on-reaction=""></div>
+
+buildfire.components.reactions.build(selector)
+
+```
+
 
 ### Guidlines
 
