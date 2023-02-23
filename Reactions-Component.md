@@ -99,10 +99,10 @@ class ReactionsTypes{
 ## UI Init
 
 ```javascript
-let postReactions = new buildfire.components.widget.reactions({
+let postReactions = new buildfire.components.reactions({
  itemId, 
  selector, // make sure that selector is valid
- reactions = [{type:"like", title: "Like", color: "#000000"}],
+ reactions = [{type:"like", title: "Like", color: "#000000"}], // type should be incase sensitive, always convert the provided type to lowercase
  showCount: false, // default false
  showUsersReactions: false, // show who reacted for each reaction
  onReaction = (event) => {
@@ -114,7 +114,7 @@ let postReactions = new buildfire.components.widget.reactions({
 ### Guidlines
 
 #### 1. Use of a Debouncer
-- Debounce the call of `new buildfire.components.widget.reactions(options)` for (50ms) and concat the itemIds into an array that feed  `ReactionsSummaries.get()` and `Reactions.getByUserId()`
+- Debounce the call of `new buildfire.components.reactions(options)` for (50ms) and concat the itemIds into an array that feed  `ReactionsSummaries.get()` and `Reactions.getByUserId()`
 - Make sure to automatically apply the user events (react or  cancel reaction) without waiting for the DB callback. Once the callback is ready we can rollback the reaction state if there is any error.
 
 ## Events 
