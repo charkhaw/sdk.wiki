@@ -2,13 +2,15 @@
 We are going to create a reactions component that will render the reactions block into each HTML element.
 
 The component will take care of fetching all the reactions info, also to add remove reactions.
+We are going to cover widget side only in this scope, however possible integration to the CP may be available in the next sprint.
+
 ## Implementation
 
 ### NameSpace
-`buildfire.components.widget.reactions`
+`buildfire.components.reactions`
 
 ### Data Model ReactionsSummary
-- Data will be saved in `publicData` or `appData`
+- Data will be saved in `appData`
 - Reserved tag : `$$reactionsSummary`
 - Model: `ReactionsSummary`
 
@@ -16,7 +18,7 @@ The component will take care of fetching all the reactions info, also to add rem
 class ReactionsSummary {
  id,
  itemId,
- reactions : [{key,count}]
+ reactions : [{key, count, lastReactionBy}] // for now, lastReactionBy should be set when calling increment() only. when calling decrement() we should set it to null.
  _buildfire.index: {
 	string1: itemId,
 	array1 : [{string1: key}] // key = like, heart, ...
@@ -32,7 +34,7 @@ class ReactionsSummaries {
         },
 
          // reactionKey: like, heart, ...
-	incrementCount({reactionSummaryId, reactionKey}){
+	increment({reactionSummaryId, reactionKey}){
 		filter: {
 			id: reactionSummaryId,
 			"reactions.key": reactionKey
@@ -42,7 +44,7 @@ class ReactionsSummaries {
 	}
 
 
-	decrementCount({reactionSummaryId, reactionKey}){
+	decrement({reactionSummaryId, reactionKey}){
 		filter: {
 			id: reactionSummaryId,
 			"reactions.key": reactionKey
@@ -54,7 +56,7 @@ class ReactionsSummaries {
 
 ```
 ### Data Model Reaction
-- Data will be saved in `publicData` or `appData`
+- Data will be saved in `appData`
 - Reserved tag : `$$reactions`
 - Model: `Reaction`
 
