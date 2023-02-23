@@ -18,10 +18,10 @@ We are going to cover widget side only in this scope, however possible integrati
 class ReactionsSummary {
  id,
  itemId,
- reactions : [{key, count, lastReactionBy}] // for now, lastReactionBy should be set when calling increment() only. when calling decrement() we should set it to null.
+ reactions : [{type, count, lastReactionBy}] // for now, lastReactionBy should be set when calling increment() only. when calling decrement() we should set it to null.
  _buildfire.index: {
 	string1: itemId,
-	array1 : [{string1: key}] // key = like, heart, ...
+	array1 : [{string1: type}] // type = like, heart, ...
   }
 }
 ```
@@ -33,21 +33,21 @@ class ReactionsSummaries {
 
         },
 
-         // reactionKey: like, heart, ...
-	increment({reactionSummaryId, reactionKey}){
+         // reactionType: like, heart, ...
+	increment({reactionSummaryId, reactionType}){
 		filter: {
 			id: reactionSummaryId,
-			"reactions.key": reactionKey
+			"reactions.type": reactionType
 		},
 		$inc : {"reactions.count" : 1} ...
             }
 	}
 
 
-	decrement({reactionSummaryId, reactionKey}){
+	decrement({reactionSummaryId, reactionType}){
 		filter: {
 			id: reactionSummaryId,
-			"reactions.key": reactionKey
+			"reactions.type": reactionType
 		},
 		$inc : {"reactions.count" : -1} ...	
 	}
@@ -65,10 +65,10 @@ Class Reaction {
  id,
  itemId,
  userId,
- reactions : [{key}] // object (key)
+ reactions : [{type}] // object (type)
  _buildfire.index: {
 	string1: itemId+"-"+userId,
-	array1 : [{string1: itemId+"-"+key}]
+	array1 : [{string1: itemId+"-"+type}]
  }
 }
 ```
@@ -82,15 +82,15 @@ class Reactions {
    // add analytics (reaction title)
   }
   remove(reactionId){}
-  get({itemId, reactionKey, pageIndex, pageSize}){} // fetch who reacted for specific item
+  get({itemId, reactionType, pageIndex, pageSize}){} // fetch who reacted for specific item
   getByUserId(userId, [itemIds]) // array of item ids
 }
 ```
-### ReactionsKeys
+### ReactionsTypes
 ```javascript
-class ReactionsKeys{
-  get Keys(){
-    return [{key: "like, color:"#FF0000", url:"thumbs_up"},...]
+class ReactionsTypes{
+  get types(){
+    return [{type: "like, color:"#FF0000", url:"thumbs_up"},...]
   }
 }
 ```
@@ -102,11 +102,11 @@ class ReactionsKeys{
 let postReactions = new buildfire.components.widget.reactions({
  itemId, 
  selector, // make sure that selector is valid
- reactions = [{key:"like", title: "Like", color: "#000000"}],
+ reactions = [{type:"like", title: "Like", color: "#000000"}],
  showCount: false, // default false
  showUsersReactions: false, // show who reacted for each reaction
  onReaction = (event) => {
-  event.reactionKey, ...
+  event.reactionType, ...
  }
 }
 ```
