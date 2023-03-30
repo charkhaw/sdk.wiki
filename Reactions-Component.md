@@ -149,7 +149,7 @@ The plugin will use AppData, and the created reaction groups could be accessed b
 
 ```javascript
 Class ReactionsGroup{
-  [
+ groups: [
 	name, // should be unique and stored case sensitive | uniqueness check will be case insensitive
 	reactions: [{type, selectedUrl, unSelectedUrl, isActive}], // type should be unique only in the same group
 	createdBy,
