@@ -86,14 +86,6 @@ class Reactions {
   getByUserId(userId, [itemIds]) // array of item ids
 }
 ```
-### ReactionsTypes
-```javascript
-class ReactionsTypes{
-  get types(){
-    return [{type: "like, title: "like", color:"#FF0000", url:"thumbs_up"},...]
-  }
-}
-```
 
 
 ## UI Init
@@ -102,6 +94,7 @@ class ReactionsTypes{
 let postReactions = new buildfire.components.reactions({
  itemId, 
  selector, // make sure that selector is valid
+ groupName,
  types:[{type:"like", title: "Like", color: "#000000"}], // type should be incase sensitive, always convert the provided type to lowercase
  showCount: false, // default false
  showUsersReactions: false, // show who reacted for each reaction
@@ -112,11 +105,11 @@ let postReactions = new buildfire.components.reactions({
 ```
 
 ```javascript
-<div bf-reactions="{itemId,types, showCount, showUsersReactions}"></div>
+<div bf-reactions="{itemId, groupName, showCount, showUsersReactions}"></div>
 
 or
 
-<div bf-reactions-itemid="item-id" bf-reactions-types="[{type:"like", title: "Like", color: "#000000"}]" bf-reactions-on-reaction=""></div>
+<div bf-reactions-itemid="item-id" bf-groupName="smileys" bf-reactions-on-reaction=""></div>
 
 buildfire.components.reactions.build(selector)
 
@@ -129,7 +122,7 @@ buildfire.components.reactions.build(selector)
 - Debounce the call of `new buildfire.components.reactions(options)` for (50ms) and concat the itemIds into an array that feed  `ReactionsSummaries.get()` and `Reactions.getByUserId()`
 - Make sure to automatically apply the user events (react or  cancel reaction) without waiting for the DB callback. Once the callback is ready we can rollback the reaction state if there is any error.
 
-## Events 
+### Events 
 `onReaction(event)`
 
 
@@ -159,6 +152,19 @@ Class ReactionsGroup{
 }
 ```
 
+### Data Model ReactionsTypes
+- Data will be saved inside  `ReactionsGroup.reactions`
+- Reserved tag : -
+- Model: `ReactionsTypes`
+
+```javascript
+class ReactionsTypes{
+  type, 
+  selectedUrl,
+  unSelectedUrl, 
+  isActive
+}
+```
 
 ### DataAccess ReactionsGroups 
 ```javascript
