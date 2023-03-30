@@ -133,10 +133,10 @@ buildfire.components.reactions.build(selector)
 `onReaction(event)`
 
 
-## Analytics
+### Analytics
 We will track each reaction click action
 
-#Reactions plugin
+# Reactions plugin
 
 In this plugin we will define the reactions groups, and for each group we will define the reactions list inside.
 The plugin will use AppData, and the created reaction groups could be accessed by any plugin inside the same app.
