@@ -95,7 +95,6 @@ let postReactions = new buildfire.components.reactions({
  itemId, 
  selector, // make sure that selector is valid
  groupName,
- types:[{type:"like", title: "Like", color: "#000000"}], // type should be incase sensitive, always convert the provided type to lowercase
  showCount: false, // default false
  showUsersReactions: false, // show who reacted for each reaction
  onReaction :  (event) => {
@@ -166,7 +165,7 @@ Class ReactionsGroup{
 
 ```javascript
 class ReactionsTypes{
-  type, 
+  id, // UUID
   selectedUrl,
   unSelectedUrl, 
   isActive
