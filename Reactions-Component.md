@@ -123,7 +123,11 @@ buildfire.components.reactions.build(selector)
 - Make sure to automatically apply the user events (react or  cancel reaction) without waiting for the DB callback. Once the callback is ready we can rollback the reaction state if there is any error.
 
 #### 2. Group Name
-- groupName is optional, if not provided or does not exists load the first available group (default)
+- `groupName` is optional, if not provided or does not exists load the first available group (default)
+
+#### 3. reactions plugin
+- If `$$reactionsGroups` does not exists console warn the user to add the Reaction plugin in order to use reactions
+- If `ReactionsGroups.get()` returned an empty array, warn the user to add at least one reaction group
 
 ### Events 
 `onReaction(event)`
