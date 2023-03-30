@@ -108,7 +108,7 @@ let postReactions = new buildfire.components.reactions({
 
 or
 
-<div bf-reactions-itemid="item-id" bf-groupName="smileys" bf-reactions-on-reaction=""></div>
+<div bf-reactions-itemid="item-id" bf-group-name="smileys" bf-reactions-on-reaction=""></div>
 
 buildfire.components.reactions.build(selector)
 
