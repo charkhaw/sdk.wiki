@@ -132,5 +132,49 @@ buildfire.components.reactions.build(selector)
 ## Events 
 `onReaction(event)`
 
+
 ## Analytics
 We will track each reaction click action
+
+#Reactions plugin
+
+In this plugin we will define the reactions groups, and for each group we will define the reactions list inside.
+The plugin will use AppData, and the created reaction groups could be accessed by any plugin inside the same app.
+
+## Implementation
+
+### Data Model ReactionsGroup
+- Data will be saved in `appData`
+- Reserved tag : `$$reactionsGroups`
+- Model: `ReactionsGroup`
+
+```javascript
+Class ReactionsGroup{
+  [
+	name, // should be unique and stored case sensitive | uniqueness check will be case insensitive
+	reactions: [{type, selectedUrl, unSelectedUrl, isActive}], // type should be unique only in the same group
+	createdBy,
+	lastUpdatedBy,
+  ]
+}
+```
+
+
+### DataAccess ReactionsGroups 
+```javascript
+class ReactionsGroups {
+    get()
+    getByName(groupName) // groupName case insensitive
+    insert(reactionsGroup) // modify createdBy  
+    update(reactionsGroup)  // modify lastUpdatedBy
+    delete(groupId)
+}
+```
+
+## Analytics
+- Register analytics for each reaction type inside insert 
+- Don't unregister any event on delete (reaction type could be restored later on so we may be interested to see previous analytics)
+
+## Notes 
+- Reactions Plugin should be singleton
+- For `ReactionsGroups.getByName(groupName)` if no group name is provided, or group name does not exists, return null
