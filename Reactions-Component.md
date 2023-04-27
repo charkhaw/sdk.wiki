@@ -77,12 +77,10 @@ Class Reaction {
 ### DataAccess Reactions
 ```javascript
 class Reactions {
-  add(reaction){
-   ... 
-   // add analytics (reaction title)
-  }
-  remove(reactionId){}
-  get({itemId, reactionType, pageIndex, pageSize}){} // fetch who reacted for specific item
+  react(options) // options = {itemId, userId, reactionId=null, reactionType}
+  unReact(options) // options = {itemId, userId, reactionId=null, reactionType}
+  unReactReact(options) // options = {itemId, userId, reactionId=null, reactionType}
+  get({itemId, groupeName, pageIndex, pageSize}){} // fetch who reacted for specific item
   getByUserId(userId, [itemIds]) // array of item ids
 }
 ```
