@@ -21,7 +21,7 @@ class ReactionsSummary {
  reactions : [{type, count, lastReactionBy}] // for now, lastReactionBy should be set when calling increment() only. when calling decrement() we should set it to null.
  _buildfire.index: {
 	string1: itemId,
-	array1 : [{string1: type}] // type = like, heart, ...
+	array1 : [{string1: "reactionType-" + type}] // type = like, heart, ...
   }
 }
 ```
@@ -68,7 +68,7 @@ Class Reaction {
  reactions : [{type}] // object (type)
  _buildfire.index: {
 	string1: itemId+"-"+userId,
-	array1 : [{string1: itemId+"-"+type}]
+	array1 : [{string1: "reactionType-" + itemId + "-" + type}]
  }
 }
 ```
