@@ -2,8 +2,8 @@
 We are going to add the capability for Business Aps user to export their Locations data and later on directly import them into their instances of our locations plugin.
 
 ## Guidlines
-1- We should try to export as much possible of info out of their DB to be later on imported into Locations
-2- The exported data should be compatible with the import options available within the location plugin
+1. We should try to export as much possible of info out of their DB to be later on imported into Locations
+2. The exported data should be compatible with the import options available within the location plugin
 
 ### Implementation
 
