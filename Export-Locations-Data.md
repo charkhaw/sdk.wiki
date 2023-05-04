@@ -19,7 +19,7 @@ Here is a table showing the Mapping between their Data tables and the Locations 
 |lat		| lattitude |        |
 |lng	        | longitude |        |
 |subtitle       | website|        |
-|listImage | app_tabs.tab_icon_new | |
+|listImage | app_tabs.tab_icon_new | The Images are stored in DB as relative path, we need to determine the prefix URL |
 |categories | app_tabs.tab_label | |
 
 #### Stored procedure 
@@ -39,3 +39,6 @@ WHERE pois.app_id = app_id
 - When Import Location is selected, the UI should includes a section that provides a link to the Location import / Export Help article
 - Data are returned as it is from the API, and the filtration should occur inside the portal to match Location plugin Import/Export CSV Format
 - Make a separate file to Filter the data, `locations.js` and add `mapBALocationsData()` into it
+
+### Testing
+- An extensive testing should be done to cover all scenarios and to check any malformed data we may be unaware of
