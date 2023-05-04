@@ -22,5 +22,20 @@ Here is a table showing the Mapping between their Data tables and the Locations 
 |listImage | app_tabs.tab_icon_new | |
 |categories | app_tabs.tab_label | |
 
+#### Stored procedure 
 
+Since for a specific app_id and tab_id specified in `pois` table, we noticed that we don't find a record for them in `app_tabs` we are going to do a Left join so we get what we could of extra info (lavel for categories and i
 
+The stored procedure will accept the BA app_id as parameter and returns all the location data as following
+
+```bash
+SELECT pois.*, app_tabs.tab_label, app_tabs.tab_icon_new
+FROM pois
+LEFT JOIN app_tabs ON pois.app_id = app_tabs.id
+WHERE pois.app_id = app_id
+```
+
+### Web portal 
+- When Import Location is selected, the UI should includes a section that provides a link to the Location import / Export Help article
+- Data are returned as it is from the API, and the filtration should occur inside the portal to match Location plugin Import/Export CSV Format
+- Make a separate file to Filter the data, `locations.js` and add `mapBALocationsData()` into it
