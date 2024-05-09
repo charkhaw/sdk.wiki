@@ -17,7 +17,7 @@ Scope: https://buildfire.atlassian.net/browse/WEB2-8437
 - **logic**:   
     - Render the EJS file.
     - Check if the `appId` is active; if not, respond with a 404.
-    - Call the Auth Settings in order to calculate the correct document key
+    - Call the Auth Settings in order to calculate the correct documents keys
 
 ```javascript
 
@@ -36,56 +36,33 @@ Scope: https://buildfire.atlassian.net/browse/WEB2-8437
         - if `termsConditionsAndPrivacyPolicy.custom.active` 
            - terms and conditions key = termsConditionsAndPrivacyPolicy.custom.settings.termsAndConditionsDocumentKey
            - privacy policy key = termsConditionsAndPrivacyPolicy.custom.settings.privacyPolicyDocumentKey
-        - 
+        - if termsConditionsAndPrivacyPolicy is not available in auth settings (not defined), try to fetch from appearanceHelper
+           ```jvascript
+               appearanceHelper.get((err, result) => { 
+           ```
+           - keys are res.customRegistration.singlePage.formControls['termsConditionsAndPrivacyPolicy'] if available and `res.customRegistration.active`
+           - otherwise keys default to: ['bf_terms_and_conditions', 'bf_privacy_policy']
+            
+- having the right keys, call crm to get the corresponding document
 
+-       ```javascript  
+        
+        let crmDocumentApiPath = 'api/app/' + window.appContext.currentApp.appId + '/crm/documents/' + keys;
 
-    - Get user using `userToken` and `appId`; if not exists, respond with 400 (error: invalid request).
-    - Get record from `tempauthkeys` by `key` and `email`.
-    - If not a valid record, respond with 400 (error: invalid request).
-    - Delete user using `authUsers.deleteAppUserProfile`.
-    - If error, respond with 400 (message: invalid request).
-    - Display success deletion message (Check Figma).
+        $http.get(crmDocumentApiPath).success((obj) => {
+        ```
+    - If error occured, respond with 400 (message: invalid request).
+    - display the document content in `privacyPolicy.ejs`
 
-
-
-#### POST
-- **Payload:** `appId, email`
-- **Controller** `/others/user/requestDeleteUser.ejs`
-- **logic**:
-    - Check if user is valid (using `email` and `appId`).
-    - If valid:
-        - Add a record in `tempauthkeys` with a 10-minute expiry.
-        - Send an email with the generated `key` and `userToken`.
-        - Encode `key` and `userToken` in the URL.
-        - Respond with status `200` and a message (check Figma for message details).
-##### GENERATED URL
-Generated URL should be as following:
-- `/app/user/delete?key={}&userToken={}`
-
-
-### User Deletion Route:
-- **Path:** `/app/user/delete`
-    
-### Method
 #### GET
-- **payload:** `appId, userToken`
-- **Controller** `/others/user/deleteUser.ejs`
+- **payload:** `appId`
+- **Controller** `/others/security/termsAndConditions.ejs`
 - **logic**:   
-  - Render the EJS file.
-  - Check if the `appId` is active; if not, respond with a 404.
-  - Get user using `userToken` and `appId`; if not exists, respond with 400 (error: invalid request).
-  - Get record from `tempauthkeys` by `key` and `email`.
-    - If not a valid record, respond with 400 (error: invalid request).
-  - Delete user using `authUsers.deleteAppUserProfile`.
-    - If error, respond with 400 (message: invalid request).
-    - Display success deletion message (Check Figma).
-
-
-## 2. Proxy Configuration:
-
-- Check the [BuildFire appProxy server](https://github.com/BuildFire/appProxy/blob/master/server.js) for routing details.
-- If PWA domain is detected, route to `PWADomain/app/user/requestDelete` via the proxy.
-- If not a PWA domain, route to `whitelabelCPDomain/app/user/requestDelete` via the proxy.
+    - Render the EJS file.
+    - Check if the `appId` is active; if not, respond with a 404.
+    - Same logic that we did above
 
 ### 3. Publishing info:
-- We should add the generated URL somewhere in the CP, so that publishing info can put it while submiting the app to the Google play store (under App Publishing Info > Google play store?)
+- We should add the generated URL to:
+   - WL build queue
+   - App publishing info / new section: Security or Terms and conditions & privacy policy (under App Publishing Info > Google play store)
