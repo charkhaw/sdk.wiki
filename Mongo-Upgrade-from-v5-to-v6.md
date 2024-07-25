@@ -10,6 +10,17 @@
 - Deployment (upgrading to 6.0.0)
 - Test servers health (uat & prod)
 
+# Mongo Driver Compatibility:
+MongoDB 7.0 requires Driver version 4.0 and above in order to function properly (5.7 and above to support newest mongoDB v7 new methods)
+Ref: https://www.mongodb.com/docs/drivers/node/current/compatibility/
+
+# Node.js compatibility 
+No need to upgrade our Nodejs from 14.x based on the following scenario:
+- If we upgrade our mongoDB driver to a version between 3.x and 5.9.x, they will support nodejs v14.x
+- Since mongoDB 7 requires driver version 4 and above, we could select v5.9 for driver
+
+Ref: https://www.mongodb.com/docs/drivers/node/current/compatibility/
+
 ## Compatibility Changes in MongoDB 6.0
 
 [Compatibility Changes in MongoDB 6.0](https://www.mongodb.com/docs/v6.0/release-notes/6.0-compatibility/)
