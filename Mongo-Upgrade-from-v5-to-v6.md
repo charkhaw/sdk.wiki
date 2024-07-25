@@ -11,7 +11,8 @@
 - Test servers health (uat & prod)
 
 # Mongo Driver Compatibility:
-MongoDB 7.0 requires Driver version 4.0 and above in order to function properly (5.7 and above to support newest mongoDB v7 new methods)
+MongoDB 7.0 requires Driver version 4.0 and above in order to function properly (5.7 and above in order to support the newest mongoDB v7 new methods)
+- We will choose v5.9 as described below in order to support all mongoDB v7 new features
 Ref: https://www.mongodb.com/docs/drivers/node/current/compatibility/
 
 # Node.js compatibility 
