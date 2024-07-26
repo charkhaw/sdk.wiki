@@ -57,11 +57,38 @@ Starting in MongoDB 6.0, certain database commands and mongo shell helper method
 |db.getLastErrorObj() | See Legacy Opcodes Removed |
 |getLastError | See Legacy Opcodes Removed |
 
-## Compatibility Changes in MongoDB 7.0
-TODO here
+## Compatibility Changes in Mdal/mConnections
+The following methods should be modified in order to ensure backward compatibility after the upgrade and the discard of the above operators
+- We will change the affected functions in a way to keep the same methods calling in order to prevent massive code change on all repos.
+
+## Methods to be Modified (removed operators)
+Here is a table summarizing which methods in `mCollection` need modifications to handle deprecated or removed MongoDB operators, based on the provided `mCollection.js` file:
+
+| **Method**                  | **Driver Function(s)**                                                                 | **Changes Needed**                                                                                                                                                                   |
+|-----------------------------|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `find`                       | `this.collection.find(selector, options)`                                               | Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
+| `findOne`                    | `this.collection.findOne(selector, options)`                                             | Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
+| `update`                     | `this.collection.update(query, updateQuery, options)`                                    | Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
+| `findOneAndUpdate`           | `col.findOneAndUpdate(query, updateQuery, options)`                                     | Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
+| `updateAll`                 | `this.collection.update(query, updateQuery, options)`                                    | Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
+| `upsert`                     | `this.collection.update(selector, doc, { upsert: true }, callback)`                      | Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
+| `save`                       | Calls `this.update({ _id }, { "$set": value }, callback)` or `this.insert(doc, callback)` | Since `save` uses `update` and `insert`, handle deprecated operators within `update` and ensure no deprecated operators are used in `insert`.                                     |
+| `findAndModifyFirst`         | `this.collection.findAndModify(selector, sort, update, options, callback)`                | Handle deprecated operators in `options` similarly to `find`, `findOne`, etc.                                                                                                        |
+| `findByPage`                 | `this.collection.find(selector).sort(sort).skip(...).limit(...).toArray(callback)`         | Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
+| `findByPageWithSort`         | `this.collection.find(selector).sort(sort).skip(...).limit(...).toArray(callback)`         | Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
+| `mapReduce`                  | `this.collection.mapReduce(map, reduce, option, callback)`                                | Handle deprecated operators in `option` if used.                                                                                                                                     |
+| `dropCollection`             | `this.collection.drop(callback)`                                                            | No changes needed.                                                                                                                                                                     |
+| `aggregate`                  | `this.collection.aggregate(aggregation, options, callback)`                               | Handle deprecated operators in `options` similarly to `find`, `findOne`, etc.                                                                                                        |
+| `distinct`                   | `this.collection.distinct(distinct, selector, callback)`                                  | No deprecated operators apply.                                                                                                                                                        |
+
+### Summary:
+- **`find`, `findOne`, `update`, `findOneAndUpdate`, `updateAll`, `upsert`, `findAndModifyFirst`, `findByPage`, `findByPageWithSort`, `findCount`, `aggregate`, `mapReduce`**: Need to handle deprecated operators in `options` and convert them to cursor equivalents.
+- **`insert`, `insertMany`, `save`, `dropCollection`, `distinct`**: No specific deprecated operators to handle directly, though `save` should be checked for its interaction with `update` and `insert`.
+
+Feel free to ask if you need further details or have additional questions!
+
 
 ## Affected Servers
-
 This is a list of affected servers to check the health of each and to check for any edge cases.
 
 - nodeModules 
