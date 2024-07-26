@@ -1,13 +1,14 @@
 # Overview
-- We are going to upgrade all our MongoDB databases to v 6.0.0
+- We are going to upgrade all our MongoDB databases from v5.0.0 to v 7.0.0
+- we will first asset what we need to modify in our code base and server configuration in order to migrate to v6.0.0 at first stage
+- we will than list all modification required to migrate to v7.0.0 
 
 # Approach
-
-- Check Compatibility Changes in MongoDB 6.0
+- Check Compatibility Changes in MongoDB 6.0 and 7.0
 - Check affected servers
 - Update unit tests for our mDAL module to cover MongoDB methods
 - Check edge cases to be covered (ex: direct calling for Mongo methods without using mDAL)
-- Deployment (upgrading to 6.0.0)
+- Deployment (upgrading directly to 7.0.0)
 - Test servers health (uat & prod)
 
 # Mongo Driver Compatibility:
@@ -17,8 +18,8 @@ Ref: https://www.mongodb.com/docs/drivers/node/current/compatibility/
 
 # Node.js compatibility 
 No need to upgrade our Nodejs from 14.x based on the following scenario:
-- If we upgrade our mongoDB driver to a version between 3.x and 5.9.x, they will support nodejs v14.x
-- Since mongoDB 7 requires driver version 4 and above, we could select v5.9 for driver
+- If we upgrade our mongoDB driver to a version earlier than 5.9.x, we can guarentee that the new driver will be compatible with our nodejs v14.x
+- Since mongoDB 7 requires driver version 4 and above, we could select v5.9 which is the latest driver version compatible with nodejs 14
 
 Ref: https://www.mongodb.com/docs/drivers/node/current/compatibility/
 
@@ -56,6 +57,9 @@ Starting in MongoDB 6.0, certain database commands and mongo shell helper method
 |db.getLastErrorObj() | See Legacy Opcodes Removed |
 |getLastError | See Legacy Opcodes Removed |
 
+## Compatibility Changes in MongoDB 7.0
+TODO here
+
 ## Affected Servers
 
 This is a list of affected servers to check the health of each and to check for any edge cases.
@@ -78,12 +82,9 @@ This is a list of affected servers to check the health of each and to check for 
 - kPush
 - kAuth
 
-## Deployment (upgrading to 6.0.0)
+## Deployment (upgrading to 7.0.0)
 
 ## Test Servers Health (uat & prod)
-
-## Write a Readme File that has the Required Steps Guide for Next MongoDB Upgrading Versions
-
 1. Run the tests on the `dev` database on the old MongoDB version, before switching to the new version.
 2. Upgrade.
 3. Run unit tests again.
