@@ -64,8 +64,8 @@ The following methods should be modified in order to ensure backward compatibili
 ## Methods to be Modified (removed operators)
 Here is a table summarizing which methods in `mCollection` need modifications to handle deprecated or removed MongoDB operators, based on the provided `mCollection.js` file:
 
-| **Method**                  | **Driver Function(s)**                                                                 | **Changes Needed**        |
-|-----------------------------|-----------------------------------------------|--------------------------------------------------------------------|
+| **Method**                  | **Driver Function(s)** | **Changes Needed**        |
+|-----------------------------|------------------------|---------------------------|
 | `find`                       | `this.collection.find(selector, options)`| Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
 | `findOne`                    | `this.collection.findOne(selector, options)`| Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
 | `update`                     | `this.collection.update(query, updateQuery, options)`| Handle deprecated operators like `$comment`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` in `options`. Convert them to cursor equivalents. |
@@ -82,7 +82,7 @@ Here is a table summarizing which methods in `mCollection` need modifications to
 
 ### Summary:
 - **`find`, `findOne`, `update`, `findOneAndUpdate`, `updateAll`, `upsert`, `findAndModifyFirst`, `findByPage`, `findByPageWithSort`, `findCount`, `aggregate`, `mapReduce`**: Need to handle deprecated operators in `options` and convert them to cursor equivalents.
-- **`insert`, `insertMany`, `save`, `dropCollection`, `distinct`**: No specific deprecated operators to handle directly, though `save` should be checked for its interaction with `update` and `insert`.
+- **`insert`, `insertMany`, `save`, `dropCollection`, `distinct`**: No specific deprecated operators to handle directly
 
 Feel free to ask if you need further details or have additional questions!
 
