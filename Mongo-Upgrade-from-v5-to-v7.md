@@ -82,10 +82,6 @@ Here is a table summarizing which methods in `mCollection` need modifications to
 
 ### Summary:
 - **`find`, `findOne`, `update`, `findOneAndUpdate`, `updateAll`, `upsert`, `findAndModifyFirst`, `findByPage`, `findByPageWithSort`, `findCount`, `aggregate`, `mapReduce`**: Need to handle deprecated operators in `options` and convert them to cursor equivalents.
-- **`insert`, `insertMany`, `save`, `dropCollection`, `distinct`**: No specific deprecated operators to handle directly
-
-Feel free to ask if you need further details or have additional questions!
-
 
 ## Affected Servers
 This is a list of affected servers to check the health of each and to check for any edge cases.
