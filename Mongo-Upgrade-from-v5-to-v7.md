@@ -12,16 +12,49 @@
 - Test servers health (uat & prod)
 
 # Mongo Driver Compatibility:
-MongoDB 7.0 requires Driver version 4.0 and above in order to function properly (5.7 and above in order to support the newest mongoDB v7 new methods)
-- We will choose v5.9 as described below in order to support all mongoDB v7 new features
+
+Here are the three tables, based on the versions provided in the [MongoDB Compatibility Chart](https://docs.mongodb.com/drivers/node/current/compatibility/).
+
+### MongoDB Version Compatibility
+| MongoDB Version | Supported Node.js Driver Version |
+|-----------------|----------------------------------|
+| 7.0             | 5.7 - 6.8                        |
+| 6.0             | 4.8 - 6.8                        |
+| 5.0             | 3.7 - 6.8                        |
+| 4.4             | 3.6 - 6.8                        |
+| 4.2             | 3.3 - 6.8                        |
+
+`Current mondo driver version is 2.x which based on the reference below supports mongoDB v3.4 and lower only, it is working fine. The term supported means tested and dev supported`
+ 
 Ref: https://www.mongodb.com/docs/drivers/node/current/compatibility/
+
+Based on the table shown above, and since we are aiming to upgrade to mongoDB v7, we will be upgrading our mongo node driver to `5.9` since it is the latest mongo nodejs driver that support nodejs v14, check the section below for more details 
 
 # Node.js compatibility 
-No need to upgrade our Nodejs from 14.x based on the following scenario:
-- If we upgrade our mongoDB driver to a version earlier than 5.9.x, we can guarentee that the new driver will be compatible with our nodejs v14.x
-- Since mongoDB 7 requires driver version 4 and above, we could select v5.9 which is the latest driver version compatible with nodejs 14
 
+### Node.js Driver Compatibility
+
+| Node.js Driver Version | Supported Node.js Version |
+|------------------------|---------------------------|
+| 6.x                    | 16.x.x   -   20.x.x       |
+| 5.6.x to 5.9.x         | 14.x.x   -   20.x.x       |
+| 5.0.0 to 5.5.x         | 14.x.x   -   18.x.x       |
+| 3.x                    | 4.x.x    -   14.x.x       |
+| 2.x                    | 0.8.x    -   8.x.x        |
+
+As mentioned before, there is no need to upgrade our nodejs from v14 if we choose a mondodb node driver version 5.9
 Ref: https://www.mongodb.com/docs/drivers/node/current/compatibility/
+
+
+### Conclusion
+### Conclusion Table
+
+| MongoDB Version | Node.js Driver Version | Node.js Version       |
+|-----------------|------------------------|-----------------------|
+| 7.0             | 5.7 - 5.9              | 14.x.x - 20.x.x       |
+| 7.0             | 6.0 - 6.8              | 16.x.x - 20.x.x       |
+| 6.0             | 4.8 - 5.9              | 14.x.x - 20.x.x       |
+| 6.0             | 6.0 - 6.8              | 16.x.x - 20.x.x       |
 
 ## Compatibility Changes in MongoDB 6.0
 
