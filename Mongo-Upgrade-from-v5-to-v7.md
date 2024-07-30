@@ -118,6 +118,29 @@ Here is a table summarizing which methods in `mCollection` need modifications to
 ### Summary:
 - **`find`, `findOne`, `update`, `findOneAndUpdate`, `updateAll`, `upsert`, `findAndModifyFirst`, `findByPage`, `findByPageWithSort`, `findCount`, `aggregate`, `mapReduce`**: Need to handle deprecated operators in `options` and convert them to cursor equivalents.
 
+changes will be following the below example:
+
+```javascript
+findOne: function (selector, options, callback) {
+  // Handle removed operators
+  if (selector && selector.$max) {
+    options.max = selector.$max;
+    delete selector.$max;
+  }
+  // Repeat for other removed operators...
+  //....
+
+  let cursor = this.collection.find(selector, options).limit(1);
+
+  // Apply cursor methods for alternatives
+  if (options.max) cursor.max(options.max);
+  if (options.maxTimeMS) cursor.maxTimeMS(options.maxTimeMS);
+  // Repeat for other cursor methods...
+  // ....
+
+}
+```
+
 ## Affected Servers
 This is a list of affected servers to check the health of each and to check for any edge cases.
 
