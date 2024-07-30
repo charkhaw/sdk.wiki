@@ -13,8 +13,6 @@
 
 # Mongo Driver Compatibility:
 
-Here are the three tables, based on the versions provided in the [MongoDB Compatibility Chart](https://docs.mongodb.com/drivers/node/current/compatibility/).
-
 ### MongoDB Version Compatibility
 | MongoDB Version | Supported Node.js Driver Version |
 |-----------------|----------------------------------|
