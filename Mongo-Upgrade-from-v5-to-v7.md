@@ -22,7 +22,10 @@
 | 4.4             | 3.6 - 6.8                        |
 | 4.2             | 3.3 - 6.8                        |
 
-`Current mondo driver version is 2.x which based on the reference below supports mongoDB v3.4 and lower only, it is working fine. The term supported means tested and dev supported`
+```
+Our mondo driver version is currently 2.x which based on the reference below supports mongoDB v3.4 and lower only, 
+however it is working fine with mongoDB 5 since The term supported means tested and dev supported
+```
  
 Ref: https://www.mongodb.com/docs/drivers/node/current/compatibility/
 
