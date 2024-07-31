@@ -197,3 +197,9 @@ List of servers to check for health and edge cases:
    - This should be done for all listed services
 
 This process ensures a smooth transition to MongoDB 7.0, maintaining compatibility and stability across all services and repositories.
+
+### 3 Additional Considerations
+#### Edge Cases:
+   - Direct calls to MongoDB methods without using the mDAL.
+   - Handling any method response changes.
+   - Ensuring all deprecated methods and operators are appropriately handled.
