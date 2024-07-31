@@ -140,3 +140,60 @@ List of servers to check for health and edge cases:
 5. **Deploy updated services (if needed) on prod**
 6. **Upgrade the Node.js Driver to Version 5.9 on prod**
 7. **Upgrade incompatible packages to versions compatible with the new Node.js driver**
+
+### 2. Upgrade to MongoDB 7.0
+
+**Objective**: Upgrade the MongoDB server to version 7.0, ensuring compatibility and stability by addressing compatibility issues from MongoDB 6.0, since v7.0 is not delisting any operator or command over v6.0
+
+**Note**: The following steps apply to each repository individually.
+
+#### Steps:
+
+1. **Apply Changes to Handle Compatibility Issues**:
+   - Review and update the codebase to handle compatibility issues as described in MongoDB 6.0 compatibility changes.
+   - Remove or replace deprecated commands and operators as specified in MongoDB 6.0 documentation.
+
+   **Example Changes**:
+   - Replace deprecated operators like `$comment`, `$explain`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` with their cursor method equivalents.
+
+   ```javascript
+   // Example update for deprecated operators
+   findOne: function (selector, options, callback) {
+     if (selector && selector.$max) {
+       options.max = selector.$max;
+       delete selector.$max;
+     }
+     // Repeat for other removed operators...
+
+     let cursor = this.collection.find(selector, options).limit(1);
+
+     // Apply cursor methods for alternatives
+     if (options.max) cursor.max(options.max);
+     if (options.maxTimeMS) cursor.maxTimeMS(options.maxTimeMS);
+     // Repeat for other cursor methods...
+   }
+   ```
+
+2. **Upgrade MongoDB on UAT**:
+   - Upgrade the MongoDB server to version 7.0 on the UAT environment.
+   - Ensure the server upgrade process is smooth and monitor for any issues.
+
+3. **Run Unit Tests on UAT**:
+   - Deploy all repositories with the updated Node.js driver to the UAT environment.
+   - Execute the full suite of unit tests to verify that the system functions correctly with MongoDB 7.0.
+   - Monitor the response and make sure it is as expected.
+   - Address any issues or failures that arise during testing.
+
+4. **Verify System Stability on UAT**:
+   - Monitor the UAT environment for stability and performance issues.
+   - Ensure all services and repositories interact correctly with MongoDB 7.0.
+   - Check logs and error reports for any anomalies or issues.
+
+5. **Upgrade MongoDB on Production**:
+   - Once all tests pass and the system is stable on UAT, we will be ready for the prod upgrade.
+
+6. **Run Post-Upgrade Tests on Production**:
+   - Perform a quick round of sanity checks to ensure that the production environment is functioning as expected.
+   - This should be done for all listed services
+
+This process ensures a smooth transition to MongoDB 7.0, maintaining compatibility and stability across all services and repositories.
