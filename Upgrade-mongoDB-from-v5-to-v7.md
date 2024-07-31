@@ -1,3 +1,116 @@
+Here's a refined and more detailed tech spec for upgrading your MongoDB databases from v5.0.0 to v7.0.0. The steps are structured to ensure clarity and focus on necessary actions, edge cases, and compatibility checks.
+
+---
+
+## Tech Spec for MongoDB Upgrade from v5.0.0 to v7.0.0
+
+### Overview
+We aim to upgrade all our MongoDB databases from v5.0.0 to v7.0.0. The upgrade will be executed in two stages: first to v6.0.0 and then to v7.0.0. This document outlines the approach, steps, and necessary modifications to achieve this.
+
+### Approach
+1. **Assess Required Modifications**:
+   - Evaluate changes needed in the codebase and server configuration for MongoDB v6.0.0.
+   - Identify and implement additional changes required for MongoDB v7.0.0.
+
+2. **Compatibility Checks**:
+   - Review compatibility changes in MongoDB 6.0 and 7.0.
+   - Identify affected servers.
+   - Update and test the MongoDB Data Access Layer (mDAL) module.
+
+3. **Upgrade Steps**:
+   - Update Node.js driver.
+   - Upgrade MongoDB.
+   - Test server health and make necessary adjustments.
+
+### MongoDB Version Compatibility
+| MongoDB Version | Supported Node.js Driver Version |
+|-----------------|----------------------------------|
+| 7.0             | 5.7 - 6.8                        |
+| 6.0             | 4.8 - 6.8                        |
+| 5.0             | 3.7 - 6.8                        |
+
+### Node.js Compatibility
+| Node.js Driver Version | Supported Node.js Version |
+|------------------------|---------------------------|
+| 6.x                    | 16.x.x - 20.x.x           |
+| 5.6.x to 5.9.x         | 14.x.x - 20.x.x           |
+| 5.0.0 to 5.5.x         | 14.x.x - 18.x.x           |
+| 3.x                    | 4.x.x - 14.x.x            |
+| 2.x                    | 0.8.x - 8.x.x             |
+
+### Conclusion Table
+| MongoDB Version | Node.js Driver Version | Node.js Version |
+|-----------------|------------------------|-----------------|
+| 7.0             | 5.7 - 5.9              | 14.x.x - 20.x.x |
+| 6.0             | 4.8 - 5.9              | 14.x.x - 20.x.x |
+
+### Compatibility Changes in MongoDB 6.0
+Focus on the following sections, as they could affect our system:
+
+#### Removed Commands
+| Removed Command  | Alternative |
+|------------------|-------------|
+| db.collection.reIndex() | N/A |
+
+#### Removed Operators
+| Removed Operator  | Alternative |
+|-------------------|-------------|
+| $comment          | cursor.comment()  |
+| $explain          | cursor.explain()  |
+| $hint             | cursor.hint()     |
+| $max              | cursor.max()      |
+| $maxTimeMS        | cursor.maxTimeMS()|
+| $min              | cursor.min()      |
+| $orderby          | cursor.sort()     |
+| $query            | Cursor Methods    |
+| $returnKey        | cursor.returnKey()|
+| $showDiskLoc      | cursor.showRecordId() |
+| db.getLastError() | Legacy Opcodes Removed |
+| db.getLastErrorObj() | Legacy Opcodes Removed |
+| getLastError      | Legacy Opcodes Removed |
+
+### Methods to be Modified in `mCollection.js`
+Handle deprecated or removed MongoDB operators:
+
+```javascript
+findOne: function (selector, options, callback) {
+  // Handle removed operators
+  if (selector && selector.$max) {
+    options.max = selector.$max;
+    delete selector.$max;
+  }
+  // Repeat for other removed operators...
+
+  let cursor = this.collection.find(selector, options).limit(1);
+
+  // Apply cursor methods for alternatives
+  if (options.max) cursor.max(options.max);
+  if (options.maxTimeMS) cursor.maxTimeMS(options.maxTimeMS);
+  // Repeat for other cursor methods...
+}
+```
+
+### Affected Servers
+List of servers to check for health and edge cases:
+- nodeModules
+- whitelableSite
+- buildServer
+- datastoreAPI
+- serviceJobs
+- pushNotifications
+- userTaggingAPI
+- fileServerAPI
+- SSLProxyServer
+- analytics
+- CRMAPI
+- AWSGatewayPublicAPI
+- web
+- kLoyalty
+- kSocial
+- kPush
+- kAuth
+
+### Deployment Steps
 ### 1. Upgrade Node.js Driver
 
 **Objective**: Upgrade the Node.js driver to ensure compatibility with MongoDB 7.0.
