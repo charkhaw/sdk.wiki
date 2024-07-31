@@ -1,9 +1,3 @@
-Here's a refined and more detailed tech spec for upgrading your MongoDB databases from v5.0.0 to v7.0.0. The steps are structured to ensure clarity and focus on necessary actions, edge cases, and compatibility checks.
-
----
-
-## Tech Spec for MongoDB Upgrade from v5.0.0 to v7.0.0
-
 ### Overview
 We aim to upgrade all our MongoDB databases from v5.0.0 to v7.0.0. The upgrade will be executed in two stages: first to v6.0.0 and then to v7.0.0. This document outlines the approach, steps, and necessary modifications to achieve this.
 
