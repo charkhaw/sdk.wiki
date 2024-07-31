@@ -1,5 +1,5 @@
 ### Overview
-We aim to upgrade all our MongoDB databases from v5.0.0 to v7.0.0. The upgrade will be executed in two stages: first to v6.0.0 and then to v7.0.0. This document outlines the approach, steps, and necessary modifications to achieve this.
+We aim to upgrade all our MongoDB databases from v5.0.0 to v7.0.0. Since mongoDB v7 is not delisting any new operator or command over v6, we will be upgrading to v7 directly. This document outlines the approach, steps, and necessary modifications to achieve this.
 
 ### Approach
 1. **Assess Required Modifications**:
@@ -104,7 +104,7 @@ List of servers to check for health and edge cases:
 - kPush
 - kAuth
 
-### Deployment Steps
+### Upgrade Steps
 ### 1. Upgrade Node.js Driver
 
 **Objective**: Upgrade the Node.js driver to ensure compatibility with MongoDB 7.0.
