@@ -120,9 +120,9 @@ List of servers to check for health and edge cases:
        "mongodb": "^5.9.0"
      }
      ```
-   - Run `npm install` in each repository to update the dependencies:
+   - Run `install.s` in each repository to update the dependencies:
      ```bash
-     npm install
+     ./install.sh
      ```
 2. **Handle Package Incompatibility During Installation and Upgrade Incompatible Packages**:
    - Monitor the installation process for any dependency issues within each repository.
