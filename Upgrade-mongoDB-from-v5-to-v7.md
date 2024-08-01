@@ -112,7 +112,7 @@ List of servers to check for health and edge cases:
 - kPush
 - kAuth
 
-### Deployment Steps
+### MongoDB Upgrade Steps
 
 #### MongoDB Driver Upgrade
 **Objective**: Upgrade the Node.js driver to ensure compatibility with MongoDB 7.0.
@@ -131,9 +131,9 @@ List of servers to check for health and edge cases:
        "mongodb": "^5.9.0"
      }
      ```
-   - Run `npm install`:
+   - Run `install.sh`:
      ```bash
-     npm install
+     ./install
      ```
 
 3. **Update Node Modules for v5.9 Compatibility**:
