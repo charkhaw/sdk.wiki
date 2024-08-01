@@ -167,7 +167,6 @@ List of servers to check for health and edge cases:
      - `findOneAndUpdate`
      - `updateAll`
      - `upsert`
-   - Update additional methods:
      - `findAndModifyFirst`
      - `findByPage`
      - `findByPageWithSort`
