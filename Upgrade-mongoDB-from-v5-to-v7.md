@@ -197,9 +197,3 @@ List of servers to check for health and edge cases:
 
 4. **Dev Testing**:
    - Conduct development testing to ensure the server works as expected with the new driver.
-
-### Summary of Changes:
-1. Streamlined the introduction for clarity.
-2. Added a conclusion explaining the requirement to upgrade the Node.js driver to version 5.9 due to existing Node.js v14.
-3. Organized the structure to ensure a clear flow of information and steps.
-4. Detailed the breakdown of work for each task.
