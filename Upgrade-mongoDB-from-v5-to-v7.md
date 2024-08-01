@@ -1,5 +1,7 @@
+### MongoDB Upgrade Tech Spec
+
 ### Overview
-We aim to upgrade all our MongoDB databases from v5.0.0 to v7.0.0. Since mongoDB v7 is not delisting any new operator or command over v6, we will be upgrading to v7 directly. This document outlines the approach, steps, and necessary modifications to achieve this.
+We aim to upgrade all our MongoDB databases from v5.0.0 to v7.0.0. Since MongoDB v7 does not deprecate any new operators or commands over v6, we will upgrade directly to v7. This document outlines the approach, steps, and necessary modifications to achieve this.
 
 ### Approach
 1. **Assess Required Modifications**:
@@ -32,11 +34,8 @@ We aim to upgrade all our MongoDB databases from v5.0.0 to v7.0.0. Since mongoDB
 | 3.x                    | 4.x.x - 14.x.x            |
 | 2.x                    | 0.8.x - 8.x.x             |
 
-### Conclusion Table
-| MongoDB Version | Node.js Driver Version | Node.js Version |
-|-----------------|------------------------|-----------------|
-| 7.0             | 5.7 - 5.9              | 14.x.x - 20.x.x |
-| 6.0             | 4.8 - 5.9              | 14.x.x - 20.x.x |
+### Conclusion
+Upgrading to MongoDB 7.0 requires upgrading our Node.js driver from v2.x to a compatible version. Since we already have Node.js v14, we can choose Node.js driver version 5.9, the latest driver compatible with Node.js 14. This way, we only need to upgrade the driver without changing the Node.js version.
 
 ### Compatibility Changes in MongoDB 6.0
 Focus on the following sections, as they could affect our system:
@@ -62,6 +61,15 @@ Focus on the following sections, as they could affect our system:
 | db.getLastError() | Legacy Opcodes Removed |
 | db.getLastErrorObj() | Legacy Opcodes Removed |
 | getLastError      | Legacy Opcodes Removed |
+
+### Relevant Removed Operators and Commands
+After discovery on all servers, we found that only the following removed operators and commands are used:
+- $max
+- $min
+- $maxTimeMS
+- getLastError()
+
+We will focus on handling only these operators and commands in our upgrade process.
 
 ### Methods to be Modified in `mCollection.js`
 Handle deprecated or removed MongoDB operators:
@@ -104,102 +112,94 @@ List of servers to check for health and edge cases:
 - kPush
 - kAuth
 
-### Upgrade Steps
-### 1. Upgrade Node.js Driver
+### Deployment Steps
 
+#### MongoDB Driver Upgrade
 **Objective**: Upgrade the Node.js driver to ensure compatibility with MongoDB 7.0.
 
 **Note**: The following steps apply to each repository individually.
 
-#### Steps:
+##### Steps:
 
-1. **Upgrade the Node.js Driver to Version 5.9 in Each Repository on UAT**:
-   - Update `package.json` in each repository to use the latest Node.js driver version:
+1. **Discovery**:
+   - Assess the necessary modifications for upgrading the MongoDB driver.
+
+2. **Upgrade MongoDB Driver (Local)**:
+   - Update `package.json` to use Node.js driver version 5.9:
      ```json
      "dependencies": {
        "mongodb": "^5.9.0"
      }
      ```
-   - Run `install.s` in each repository to update the dependencies:
+   - Run `npm install`:
      ```bash
-     ./install.sh
+     npm install
      ```
-2. **Handle Package Incompatibility During Installation and Upgrade Incompatible Packages**:
-   - Monitor the installation process for any dependency issues within each repository.
-   - Upgrade incompatible packages to versions compatible with the new Node.js driver.
-   - For each upgraded package, check where it is used within codebase and test the affected service.
-   - Make required changes for the affected services.
 
-3. **Test Compatibility with Affected Repositories**:
-   - Run the existing tests to ensure compatibility with MongoDB 5 and Node.js 14.
-   - Verify that all tests pass and that the methods respond as expected.
+3. **Update Node Modules for v5.9 Compatibility**:
+   - Update the Node.js modules to ensure compatibility with MongoDB driver v5.9.
 
-4. **Verify Server Stability**:
-   - Ensure that the server with the upgraded Node.js driver is running smoothly.
+4. **Run Tests and Verify Outputs (Local)**:
+   - Run tests to ensure all outputs are as expected after the MongoDB driver update.
 
-5. **Deploy updated services (if needed) on prod**
-6. **Upgrade the Node.js Driver to Version 5.9 on prod**
-7. **Upgrade incompatible packages to versions compatible with the new Node.js driver**
+5. **Upgrade MongoDB Driver (UAT)**:
+   - Update the MongoDB driver on the UAT environment.
 
-### 2. Upgrade to MongoDB 7.0
+6. **Deploy Node Modules Changes**:
+   - Deploy updated Node.js modules to UAT.
 
-**Objective**: Upgrade the MongoDB server to version 7.0, ensuring compatibility and stability by addressing compatibility issues from MongoDB 6.0, since v7.0 is not delisting any operator or command over v6.0
+7. **Run Tests and Verify Outputs (UAT)**:
+   - Run tests on UAT to ensure all outputs are as expected.
 
-**Note**: The following steps apply to each repository individually.
+8. **Deploy to Production**:
+   - Deploy the changes to production.
 
-#### Steps:
+#### Module mDAL Changes
+**Objective**: Update methods in mDAL to handle removed and deprecated MongoDB operators.
 
-1. **Apply Changes to Handle Compatibility Issues**:
-   - Review and update the codebase to handle compatibility issues as described in MongoDB 6.0 compatibility changes.
-   - Remove or replace deprecated commands and operators as specified in MongoDB 6.0 documentation.
+##### Steps:
 
-   **Example Changes**:
-   - Replace deprecated operators like `$comment`, `$explain`, `$hint`, `$max`, `$maxTimeMS`, `$min`, `$orderby`, `$query`, `$returnKey`, `$showDiskLoc` with their cursor method equivalents.
+1. **Update Methods**:
+   - Update the following methods to handle removed operators:
+     - `find`
+     - `findOne`
+     - `update`
+     - `findOneAndUpdate`
+     - `updateAll`
+     - `upsert`
+   - Update additional methods:
+     - `findAndModifyFirst`
+     - `findByPage`
+     - `findByPageWithSort`
+     - `findCount`
+     - `aggregate`
+     - `mapReduce`
 
-   ```javascript
-   // Example update for deprecated operators
-   findOne: function (selector, options, callback) {
-     if (selector && selector.$max) {
-       options.max = selector.$max;
-       delete selector.$max;
-     }
-     // Repeat for other removed operators...
+2. **Run Tests Locally and Verify Method Responses**:
+   - Run tests locally and verify each method response carefully.
 
-     let cursor = this.collection.find(selector, options).limit(1);
+3. **Dev Testing**:
+   - Conduct development testing to ensure all changes work as expected.
 
-     // Apply cursor methods for alternatives
-     if (options.max) cursor.max(options.max);
-     if (options.maxTimeMS) cursor.maxTimeMS(options.maxTimeMS);
-     // Repeat for other cursor methods...
-   }
-   ```
+#### Each Server Upgrade
+**Objective**: Upgrade each server to be compatible with the new MongoDB driver and MongoDB 7.0.
 
-2. **Upgrade MongoDB on UAT**:
-   - Upgrade the MongoDB server to version 7.0 on the UAT environment.
-   - Ensure the server upgrade process is smooth and monitor for any issues.
+##### Steps:
 
-3. **Run Unit Tests on UAT**:
-   - Deploy all repositories with the updated Node.js driver to the UAT environment.
-   - Execute the full suite of unit tests to verify that the system functions correctly with MongoDB 7.0.
-   - Monitor the response and make sure it is as expected.
-   - Address any issues or failures that arise during testing.
+1. **Install Node Driver (Local)**:
+   - Install the Node.js driver locally.
 
-4. **Verify System Stability on UAT**:
-   - Monitor the UAT environment for stability and performance issues.
-   - Ensure all services and repositories interact correctly with MongoDB 7.0.
-   - Check logs and error reports for any anomalies or issues.
+2. **Search and Replace Removed Operators**:
+   - Search for and replace removed MongoDB operators in the codebase.
 
-5. **Upgrade MongoDB on Production**:
-   - Once all tests pass and the system is stable on UAT, we will be ready for the prod upgrade.
+3. **Install Node Driver (UAT) & Deploy**:
+   - Install the Node.js driver on UAT and deploy changes.
 
-6. **Run Post-Upgrade Tests on Production**:
-   - Perform a quick round of sanity checks to ensure that the production environment is functioning as expected.
-   - This should be done for all listed services
+4. **Dev Testing**:
+   - Conduct development testing to ensure the server works as expected with the new driver.
 
-This process ensures a smooth transition to MongoDB 7.0, maintaining compatibility and stability across all services and repositories.
-
-### 3 Additional Considerations
-#### Edge Cases:
-   - Direct calls to MongoDB methods without using the mDAL.
-   - Handling any method response changes.
-   - Note: We should Upgrade Canadian production server as well (nodejs driver)   
+### Summary of Changes:
+1. Streamlined the introduction for clarity.
+2. Added a conclusion explaining the requirement to upgrade the Node.js driver to version 5.9 due to existing Node.js v14.
+3. Organized the structure to ensure a clear flow of information and steps.
+4. Detailed the breakdown of work for each task.
