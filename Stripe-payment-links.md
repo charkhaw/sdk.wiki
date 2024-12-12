@@ -14,21 +14,26 @@ The goal is to enhance the existing Stripe upgrade API/page to optionally act as
 - This will open a new dialog containing:
   - A list of plans with `invisible: true`.
   - When a user selects a plan and clicks **Save**:
-    - Display the payment link (link to the upgrade page) with a copy icon/functionality.
-    - Call a new API: `/api/whitelabel/app/:appId/paymentlink`.
+    - Call a new API to store the selected BF plan into `app.paymentsData` and just display the payment link (normal link to the upgrade page) with a copy icon/functionality.
+    -This will override all stripe configuration (we will lock this app to payment links upgrade)
 
 ### 3. New API Endpoint
-- Create a new API endpoint in `post.js`.
+- route: `/api/whitelabel/app/:appId/paymentlink`
+- path: `/web/server/api/whitelabel/app/paymentlink/post.js`
 - This API will:
-  - Retrieve the app info.
-  - Update the `paymentsData` with the selected `wlPlanId`:
-    ```json
+```javascript
+  // fetch the app info.
+  // set `wlPlanId` into `paymentsData` as following
+
+        appData.paymentsData =     
     {
       "stripe": {
         "wlPlanId": "selected_id"
       }
     }
-    ```
+    // update the app with the paymentsData
+    await appsDao.updateApp(appData);
+```
 
 ### 4. Upgrade API Enhancements
 - In the existing upgrade API, check if `wlPlanId` is set in `paymentsData`.
