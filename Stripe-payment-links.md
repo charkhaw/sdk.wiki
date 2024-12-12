@@ -38,15 +38,16 @@ The goal is to enhance the existing Stripe upgrade API/page to optionally act as
 ### 4. Upgrade API Enhancements
 - In the existing upgrade API, check if `wlPlanId` is set in `paymentsData`.
 - If `wlPlanId` is set:
-  - Get the price from the Stripe plan.
-  - Create a Stripe session:
+  - Get WL stripe plans.
+  - Get stripe `price` of the selected WL plan.
+  - Create a Stripe session with only the selected price:
     ```javascript
     if (appData.paymentsData.stripe.wlPlanId) {
         addTransactionLogs("createStripeSession", "START");
         const session = await bfStripeService.createSession(
             customerId,
             appData.paymentsData.stripe.wlPlanId,
-            pricingTablePrices,
+            price, // fetched from BF planId
             whitelabel.name
         );
         addTransactionLogs("createStripeSession", "SUCCESS", session);
@@ -66,7 +67,7 @@ The goal is to enhance the existing Stripe upgrade API/page to optionally act as
 - Create a new dialog for selecting invisible plans and generating the payment link.
 
 ### 3. New API Endpoint
-- Create a new file `post.js` in the `paymentlink` folder.
+- Create a new file `/web/server/api/whitelabel/app/paymentlink/post.js`
 - Implement logic to update `paymentsData` with the selected `wlPlanId`.
 
 ### 4. Upgrade API Enhancements
