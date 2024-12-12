@@ -1,52 +1,70 @@
-# Stripe Payment Links Integration for App Management
+# Technical Specification: Payment Link Creation for Stripe Payment
 
 ## Overview
-This technical specification outlines the implementation of Stripe payment links within our Whitelabel app management section to enhance the payment collection process and improve payment tracking.
+The goal is to enhance the existing Stripe upgrade API/page to optionally act as a payment link. This involves adding new features to the Stripe plan creation/editing process and the app management interface.
 
-## Background
-Currently, admins can manually marks apps as paid within the management tool, leading to several challenges:
+## Requirements
 
-- No automated connection between payments and app activation
-- Limited payment tracking capabilities
-- Potential loss of customer payment information
-- Manual intervention required for app activation
-- No standardized payment collection process
+### 1. Stripe Plan Creation/Edit Enhancements
+- Add an option called **"Make it invisible"** to the Stripe plan creation/edit page.
+- This option will add an extra property to the Stripe plan: `invisible: true`.
 
-## Goals
+### 2. App Management Enhancements
+- Add an option to the app list dropdown called **"Create Payment Link"**.
+- This will open a new dialog containing:
+  - A list of plans with `invisible: true`.
+  - When a user selects a plan and clicks **Save**:
+    - Display the payment link (link to the upgrade page) with a copy icon/functionality.
+    - Call a new API: `/api/whitelabel/app/:appId/paymentlink`.
 
-- Provide CS team with ability to generate and manage payment links
-- Automate app activation based on successful payments
-- Maintain complete payment records and customer information
-- Leverage existing Stripe pricing table and webhook infrastructure
-- Ensure traceable relationship between payments, customers, and apps
-
-## Things to Consider
-- Links should be available only for BF WL?
-- Links should be available only for WL with stripe payments?
-- Should we generate link for inactive apps?
-
-## Technical Implementation
-### UI Chnages
-- Add an option: "Copy Payment Link" in app list actions
-- Add A link inside App Management "Payment Link"
-- Link should be present in popup and full page
-### Technical Changes
-#### New API  
-- Create new `api` under /api/whitelabel/app/paymentLink
-    - route: /api/whitelabel/app/:appId/paymentLink
-    ```javascript
-      // fetch Whitelabel stripe config
-      // use `stripe.paymentLinks.create` to create a new payment link
-      // set the callback URL in options
-      // return payment link url in case of success
+### 3. New API Endpoint
+- Create a new API endpoint in `post.js`.
+- This API will:
+  - Retrieve the app info.
+  - Update the `paymentsData` with the selected `wlPlanId`:
+    ```json
+    {
+      "stripe": {
+        "wlPlanId": "selected_id"
+      }
+    }
     ```
-#### Controller changes
-- call the above api in order to display the payment link in:
-  - app list 
-  - app management dialog
-  - app management page
 
-### Note
-- all logic previously implemented in webhook and callback url will remain the same
-- no extra actions are required other than generating the payment link, since the webhook will take care of the rest same as for the callback
+### 4. Upgrade API Enhancements
+- In the existing upgrade API, check if `wlPlanId` is set in `paymentsData`.
+- If `wlPlanId` is set:
+  - Get the price from the Stripe plan.
+  - Create a Stripe session:
+    ```javascript
+    if (appData.paymentsData.stripe.wlPlanId) {
+        addTransactionLogs("createStripeSession", "START");
+        const session = await bfStripeService.createSession(
+            customerId,
+            appData.paymentsData.stripe.wlPlanId,
+            pricingTablePrices,
+            whitelabel.name
+        );
+        addTransactionLogs("createStripeSession", "SUCCESS", session);
+        return res.redirect(session.url);
+    }
+    ```
+- If `wlPlanId` is not set, continue with the existing logic.
 
+## Implementation Steps
+
+### 1. Stripe Plan Creation/Edit Enhancements
+- Modify `stripePricingPlanDetail.html` and `stripePricingPlanDetailCtrl.js` to include the **"Make it invisible"** option.
+- Update the plan object to include the `invisible` property.
+
+### 2. App Management Enhancements
+- Modify `appManagement.html` and `appManagementCtrl.js` to add the **"Create Payment Link"** option.
+- Create a new dialog for selecting invisible plans and generating the payment link.
+
+### 3. New API Endpoint
+- Create a new file `post.js` in the `paymentlink` folder.
+- Implement logic to update `paymentsData` with the selected `wlPlanId`.
+
+### 4. Upgrade API Enhancements
+- Modify `upgrade.js` to check for `wlPlanId` in `paymentsData`.
+- If `wlPlanId` is set, create a Stripe session using the selected plan.
+- If `wlPlanId` is not set, continue with the existing logic.
