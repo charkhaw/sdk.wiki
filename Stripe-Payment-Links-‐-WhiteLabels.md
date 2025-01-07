@@ -98,8 +98,10 @@ function handleStripeWebhook(event) {
 
 **Alter DB add 2 new columns:**
 ```sql
---- ALTER TABLE whitelabels ADD `paymentsData` json DEFAULT NULL;
---- ALTER TABLE whitelabels ADD `isPaid` json DEFAULT NULL;
+--- ...
+ALTER TABLE whitelabels ADD `paymentsData` json DEFAULT NULL;
+--- ...
+ALTER TABLE whitelabels ADD `isPaid` json DEFAULT NULL;
 ```
 
 **Add corresponding indexes:**
