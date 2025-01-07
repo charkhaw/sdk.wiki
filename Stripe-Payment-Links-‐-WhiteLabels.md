@@ -104,7 +104,7 @@ CREATE PROCEDURE add_column()
 BEGIN
 IF NOT EXISTS( (SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()
         AND COLUMN_NAME='paymentsData' AND TABLE_NAME='whitelabels') ) THEN
-    ALTER TABLE apps ADD `paymentsData` json DEFAULT NULL;
+    ALTER TABLE whitelabels ADD `paymentsData` json DEFAULT NULL;
 END IF;
 END $$
 CALL add_column() $$
@@ -116,7 +116,7 @@ CREATE PROCEDURE add_column()
 BEGIN
 IF NOT EXISTS( (SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()
         AND COLUMN_NAME='isPaid' AND TABLE_NAME='whitelabels') ) THEN
-    ALTER TABLE apps ADD `isPaid` json DEFAULT NULL;
+    ALTER TABLE whitelabels ADD `isPaid` json DEFAULT NULL;
 END IF;
 END $$
 CALL add_column() $$
