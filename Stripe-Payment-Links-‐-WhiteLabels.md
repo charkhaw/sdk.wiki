@@ -123,8 +123,8 @@ CALL add_column() $$
 DELIMITER ;
 ```
 
-```sql
 **add corresponding indexes:**
+```sql
 DELIMITER $$
 ALTER TABLE `whitelabels`
 ADD INDEX `idx_paymentsData` (`paymentsData` ASC);
