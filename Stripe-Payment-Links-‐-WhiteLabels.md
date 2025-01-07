@@ -98,29 +98,8 @@ function handleStripeWebhook(event) {
 
 **Alter DB add 2 new columns:**
 ```sql
-DELIMITER $$
-DROP PROCEDURE IF EXISTS add_column $$
-CREATE PROCEDURE add_column()
-BEGIN
-IF NOT EXISTS( (SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()
-        AND COLUMN_NAME='paymentsData' AND TABLE_NAME='whitelabels') ) THEN
-    ALTER TABLE whitelabels ADD `paymentsData` json DEFAULT NULL;
-END IF;
-END $$
-CALL add_column() $$
-DELIMITER ;
-
-DELIMITER $$
-DROP PROCEDURE IF EXISTS add_column $$
-CREATE PROCEDURE add_column()
-BEGIN
-IF NOT EXISTS( (SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()
-        AND COLUMN_NAME='isPaid' AND TABLE_NAME='whitelabels') ) THEN
-    ALTER TABLE whitelabels ADD `isPaid` json DEFAULT NULL;
-END IF;
-END $$
-CALL add_column() $$
-DELIMITER ;
+--- ALTER TABLE whitelabels ADD `paymentsData` json DEFAULT NULL;
+--- ALTER TABLE whitelabels ADD `isPaid` json DEFAULT NULL;
 ```
 
 **Add corresponding indexes:**
