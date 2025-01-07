@@ -101,7 +101,7 @@ function handleStripeWebhook(event) {
 --- ...
 ALTER TABLE whitelabels ADD `paymentsData` json DEFAULT NULL;
 --- ...
-ALTER TABLE whitelabels ADD `isPaid` json DEFAULT NULL;
+ALTER TABLE whitelabels ADD `isPaid` boolean DEFAULT NULL;
 ```
 
 **Add corresponding indexes:**
