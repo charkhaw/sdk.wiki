@@ -63,7 +63,10 @@ Add indexes for the above created columns: `idx_paymentsData` and `idx_stripe_cu
 - Add transacrions logs for each step of the payment process.
 - in transaction log object set the type to `wl_upgrade` in order to differentiate WL payments from other payments
 
-#### 6. Pseudo Code
+#### 6. API
+Create a new api in order to get BF stripe configured plans `/api/stripe/bfPlans`
+
+#### 7. Pseudo Code
 **Generate Payment Link:**
 ```javascript
 // in bfStripe create a new method createWLCheckoutSession with metadata support
