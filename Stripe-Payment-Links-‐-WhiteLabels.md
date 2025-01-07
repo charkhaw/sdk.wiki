@@ -59,7 +59,11 @@ Add 2 new columns: `paymentsData` and `isPaid`
 - **New Indexes**:
 Add indexes for the above created columns: `idx_paymentsData` and `idx_stripe_customerId `
 
-#### 5. Pseudo Code
+#### 5. Transaction logs
+- Add transacrions logs for each step of the payment process.
+- in transaction log object set the type to `wl_upgrade` in order to differentiate WL payments from other payments
+
+#### 6. Pseudo Code
 **Generate Payment Link:**
 ```javascript
 // in bfStripe create a new method createWLCheckoutSession with metadata support
