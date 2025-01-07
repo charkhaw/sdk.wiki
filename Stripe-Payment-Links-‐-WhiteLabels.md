@@ -123,7 +123,7 @@ CALL add_column() $$
 DELIMITER ;
 ```
 
-**add corresponding indexes:**
+**Add corresponding indexes:**
 ```sql
 DELIMITER $$
 ALTER TABLE `whitelabels`
