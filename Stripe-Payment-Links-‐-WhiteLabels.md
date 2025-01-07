@@ -57,8 +57,8 @@ This document outlines the integration of Stripe payment links into SystemAdmin'
 
 **Generate Payment Link:**
 ```javascript
-// Modify existing createCheckoutSession to support metadata
-    async createCheckoutSession(appId, stripePriceId, email, redirectUrl, metadata="") {
+// in bfStripe create a new method createWLCheckoutSession with metadata support
+    async createCheckoutSession(wlId, stripePriceId, email) {
         try {
             return await this.stripe.checkout.sessions.create({
                 mode: 'subscription',
@@ -69,7 +69,7 @@ This document outlines the integration of Stripe payment links into SystemAdmin'
                     },
                 ],
                 customer_email: email,
-                client_reference_id: appId,
+                client_reference_id: wlId,
                 success_url: redirectUrl,
                 cancel_url: redirectUrl,
                 metadata: { whitelabelId: whitelabelId }
