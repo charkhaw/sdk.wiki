@@ -53,8 +53,13 @@ This document outlines the integration of Stripe payment links into SystemAdmin'
 - **Failure/Other Events:**
   - Update subscription status as needed.
 
-#### 4. Pseudo Code
+#### 4. DB Update
+- **New Columns**:
+Add 2 new columns: `paymentsData` and `isPaid`
+- **New Indexes**:
+Add indexes for the above created columns: `idx_paymentsData` and `idx_stripe_customerId `
 
+#### 5. Pseudo Code
 **Generate Payment Link:**
 ```javascript
 // in bfStripe create a new method createWLCheckoutSession with metadata support
@@ -114,3 +119,4 @@ ALTER TABLE `whitelabels`
 ADD INDEX idx_stripe_customerId ((CAST(JSON_UNQUOTE(JSON_EXTRACT(paymentsData, "$.stripe.customerId")) AS CHAR(36)))) USING BTREE;
 DELIMITER ;
 ```
+
