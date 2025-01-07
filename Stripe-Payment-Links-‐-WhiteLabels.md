@@ -84,20 +84,50 @@ This document outlines the integration of Stripe payment links into SystemAdmin'
 **Handle Webhook Events:**
 ```javascript
 function handleStripeWebhook(event) {
-    if (event.type === "checkout.session.completed") {
+    // catch WL events
+    if (event.type === "checkout.session.completed" && session.metadata && session.metadata.whitelabelId) {
         const session = event.data.object;
         const whitelabelId = session.metadata.whitelabelId;
-
-        updateWhitelabelStatus(whitelabelId, "active");
-        recordPayment(whitelabelId, session);
+        // updateWhitelabelStatus(whitelabelId, "active");
     }
     // Handle other event types as needed
+    // payment failed
+    // ....
 }
 ```
 
-### Additional Considerations
+**Alter DB add 2 new columns:**
+```sql
+DELIMITER $$
+DROP PROCEDURE IF EXISTS add_column $$
+CREATE PROCEDURE add_column()
+BEGIN
+IF NOT EXISTS( (SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()
+        AND COLUMN_NAME='paymentsData' AND TABLE_NAME='whitelabels') ) THEN
+    ALTER TABLE apps ADD `paymentsData` json DEFAULT NULL;
+END IF;
+END $$
+CALL add_column() $$
+DELIMITER ;
 
-- **Error Handling:** Ensure robust error handling for payment failures and webhook errors.
-- **Scalability:** Support concurrent payment processes without performance issues.
-- **Logging and Monitoring:** Log all payment transactions and set up monitoring for anomalies.
-- **Compliance:** Adhere to PCI DSS and GDPR regulations.
+DELIMITER $$
+DROP PROCEDURE IF EXISTS add_column $$
+CREATE PROCEDURE add_column()
+BEGIN
+IF NOT EXISTS( (SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()
+        AND COLUMN_NAME='isPaid' AND TABLE_NAME='whitelabels') ) THEN
+    ALTER TABLE apps ADD `isPaid` json DEFAULT NULL;
+END IF;
+END $$
+CALL add_column() $$
+DELIMITER ;
+```
+
+**add corresponding indexes:**
+DELIMITER $$
+ALTER TABLE `whitelabels`
+ADD INDEX `idx_paymentsData` (`paymentsData` ASC);
+
+ALTER TABLE `whitelabels`
+ADD INDEX idx_stripe_customerId ((CAST(JSON_UNQUOTE(JSON_EXTRACT(paymentsData, "$.stripe.customerId")) AS CHAR(36)))) USING BTREE;
+DELIMITER ;
