@@ -12,41 +12,30 @@ This document outlines the integration of Stripe payment links into SystemAdmin'
 
 #### 1. Database Updates
 - Add `paymentData` and `isPaid` columns to the `whitelabels` table for storing payment details and status.
+- Make sure to create corresponding indexes.
 
 #### 2. Backend Changes
-- Implement endpoints for:
-  - Generating payment links.
-  - Handling Stripe webhook events to update payment and activation status.
+- Implement endpoints for generating payment links.
+- Update Stripe webhook to update WL payment and activation status.
 
 #### 3. Frontend Updates
-- Add UI components for generating payment links and showing whitelabel payment statuses.
-- Use AngularJS to display payment status indicators (e.g., Paid Active, Paid Inactive).
+- Add a new option for WL management for generating payment links.
+- Create a new Dialog to setup the WL payment Link.
+- Display payment status indicators (e.g., Paid Active, Paid Inactive).
 
 #### 4. Email Notifications
 - Create templates for payment confirmations, failures, and subscription updates.
-
-#### 5. Testing and Deployment
-- Test in Stripe's sandbox.
-- Conduct User Acceptance Testing (UAT).
-- Deploy after successful testing.
 
 ### Implementation Details
 
 #### 1. Payment Status Indicators
 - **UI Example:**
   ```html
-  <div class="app-states col-md-6 padding-top-five pull-right w-fit-content">
-      <span class="paid-active-state margin-right-ten"></span>
-      <p class="margin-bottom-zero margin-right-twenty">Paid Active</p>
-      <span class="paid-inactive-state margin-right-ten"></span>
-      <p class="margin-bottom-zero margin-right-twenty">Paid Inactive</p>
-      <span class="not-paid-active-state margin-right-ten"></span>
-      <p class="margin-bottom-zero margin-right-twenty">Not Paid Active</p>
-      <span class="not-paid-inactive-state margin-right-ten"></span>
-      <p class="margin-bottom-zero">Not Paid Inactive</p>
-  </div>
+      <span ng-if="paid and active" class="paid-active-state margin-right-ten"></span>
+      <span ng-if="paid and not active" class="paid-inactive-state margin-right-ten"></span>
+      <span ng-if="not paid and active" class="not-paid-active-state margin-right-ten"></span>
+      <span ng-if="not paid and not active" class="not-paid-inactive-state margin-right-ten"></span>
   ```
-- **Logic:** Only these four states will be displayed.
 
 #### 2. Payment Link Generation
 - **Trigger:** Clicking "Generate Payment Link" opens a dialog.
@@ -60,7 +49,7 @@ This document outlines the integration of Stripe payment links into SystemAdmin'
 #### 3. Stripe Webhooks
 - **Success Event:**
   - Retrieve `whitelabelId` from event metadata.
-  - Mark the whitelabel as active and record payment details.
+  - Mark the whitelabel as active and insert the payment details into the newly created column  `paymentsData`.
 - **Failure/Other Events:**
   - Update subscription status as needed.
 
@@ -68,20 +57,28 @@ This document outlines the integration of Stripe payment links into SystemAdmin'
 
 **Generate Payment Link:**
 ```javascript
-function generatePaymentLink(whitelabelId, email, selectedPlan) {
-    const config = getStripeConfig(whitelabelId);
-
-    const session = stripe.createCheckoutSession({
-        customer_email: email,
-        line_items: [{ plan: selectedPlan, quantity: 1 }],
-        success_url: "https://yourdomain.com/success?session_id={CHECKOUT_SESSION_ID}",
-        cancel_url: "https://yourdomain.com/cancel",
-        metadata: { whitelabelId: whitelabelId }
-    });
-
-    savePaymentSession(whitelabelId, session.id, selectedPlan);
-    return session.url;
-}
+// Modify existing createCheckoutSession to support metadata
+    async createCheckoutSession(appId, stripePriceId, email, redirectUrl, metadata="") {
+        try {
+            return await this.stripe.checkout.sessions.create({
+                mode: 'subscription',
+                line_items: [
+                    {
+                        price: stripePriceId,
+                        quantity: 1,
+                    },
+                ],
+                customer_email: email,
+                client_reference_id: appId,
+                success_url: redirectUrl,
+                cancel_url: redirectUrl,
+                metadata: { whitelabelId: whitelabelId }
+            });
+        } catch (error) {
+            logger.error('Error creating Stripe checkout session:', error);
+            throw error;
+        }
+    }
 ```
 
 **Handle Webhook Events:**
