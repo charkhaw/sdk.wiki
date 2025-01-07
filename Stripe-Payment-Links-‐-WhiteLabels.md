@@ -123,6 +123,7 @@ CALL add_column() $$
 DELIMITER ;
 ```
 
+```sql
 **add corresponding indexes:**
 DELIMITER $$
 ALTER TABLE `whitelabels`
@@ -131,3 +132,4 @@ ADD INDEX `idx_paymentsData` (`paymentsData` ASC);
 ALTER TABLE `whitelabels`
 ADD INDEX idx_stripe_customerId ((CAST(JSON_UNQUOTE(JSON_EXTRACT(paymentsData, "$.stripe.customerId")) AS CHAR(36)))) USING BTREE;
 DELIMITER ;
+```
