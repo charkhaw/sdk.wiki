@@ -64,7 +64,7 @@ Add indexes for the above created columns: `idx_paymentsData` and `idx_stripe_cu
 - in transaction log object set the type to `wl_upgrade` in order to differentiate WL payments from other payments
 
 #### 6. API
-Create a new api in order to get BF stripe configured plans `/api/stripe/bfPlans`
+Create a new api in order to get BF stripe configured plans `/api/stripe/bfPlans` in '/server/api/admin/stripe/plans'
 
 #### 7. Pseudo Code
 **Generate Payment Link:**
